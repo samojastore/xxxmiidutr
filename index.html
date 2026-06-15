@@ -1,0 +1,67 @@
+<!-- SIMULASI SLOT UNTUK BELAJAR PROBABILITAS - TANPA UANG ASLI -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Demo Slot Edukasi</title>
+    <style>
+        .slot { font-size: 48px; display: flex; gap: 20px; justify-content: center; margin: 20px; }
+        button { font-size: 20px; padding: 10px; }
+        .warning { color: red; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>Mesin Slot Virtual (Koin Gratis)</h1>
+    <p class="warning">⚠️ Game ini hanya untuk demonstrasi probabilitas. Tidak ada transaksi uang nyata.</p>
+    <div class="slot">
+        <div id="reel1">🍒</div>
+        <div id="reel2">🍒</div>
+        <div id="reel3">🍒</div>
+    </div>
+    <p>Koin: <span id="coins">100</span></p>
+    <button onclick="spin()">Putar (1 koin)</button>
+    <button onclick="resetGame()">Reset Koin</button>
+
+    <script>
+        let coins = 100;
+        const symbols = ["🍒", "🍋", "🍊", "7️⃣", "💎"];
+
+        function updateUI() {
+            document.getElementById("coins").innerText = coins;
+        }
+
+        function spin() {
+            if (coins < 1) {
+                alert("Koin habis! Klik Reset.");
+                return;
+            }
+            coins--;
+            const result = [
+                symbols[Math.floor(Math.random() * symbols.length)],
+                symbols[Math.floor(Math.random() * symbols.length)],
+                symbols[Math.floor(Math.random() * symbols.length)]
+            ];
+            document.getElementById("reel1").innerText = result[0];
+            document.getElementById("reel2").innerText = result[1];
+            document.getElementById("reel3").innerText = result[2];
+
+            // Aturan pembayaran (hanya edukasi)
+            if (result[0] === result[1] && result[1] === result[2]) {
+                if (result[0] === "💎") coins += 50;
+                else if (result[0] === "7️⃣") coins += 20;
+                else coins += 10;
+                alert("JACKPOT! +" + (result[0] === "💎" ? 50 : result[0] === "7️⃣" ? 20 : 10) + " koin");
+            } else if (result[0] === result[1] || result[1] === result[2] || result[0] === result[2]) {
+                coins += 2;
+                alert("Sedikit keberuntungan! +2 koin");
+            }
+            updateUI();
+        }
+
+        function resetGame() {
+            coins = 100;
+            updateUI();
+        }
+        updateUI();
+    </script>
+</body>
+</html>
